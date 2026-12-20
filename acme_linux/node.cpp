@@ -41,6 +41,15 @@ namespace acme_linux
 {
 
 
+   void node::node_main()
+   {
+      if (system()->m_bConsole)
+         node_implement_main();
+      else
+         ::acme_posix::node::node_main();
+   }
+
+
    node::node()
    {
 
