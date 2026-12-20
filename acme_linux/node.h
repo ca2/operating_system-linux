@@ -41,6 +41,7 @@ namespace acme_linux
 
       node();
       ~node() override;
+      void node_main() override;
 
 
       //void initialize_matter(::matter * pmatter) override;
