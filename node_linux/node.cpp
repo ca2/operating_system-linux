@@ -1,5 +1,6 @@
 #include "platform.h"
 #include "node.h"
+#include "acme/platform/application.h"
 #include "acme/platform/system.h"
 #include "acme/windowing/windowing.h"
 
@@ -30,6 +31,25 @@ namespace node_linux
 
       ::aura_linux::node::initialize(pparticle);
 
+   }
+
+
+   void node::node_main()
+   {
+#if defined(__WAYLAND_DESKTOP__)
+      if (system()->is_console())
+      {
+         node_implement_main();
+         return;
+      }
+
+      on_start_system();
+      application()->prepare_application();
+      application()->post_request(application()->get_command_line_request());
+      on_system_main();
+#else
+      ::platform::node::node_main();
+#endif
    }
 
 

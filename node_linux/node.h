@@ -27,6 +27,7 @@ namespace node_linux
 
       void initialize(::particle * pparticle) override;
 
+      void node_main() override;
       void on_start_system() override;
 
       bool defer_windowing_post(const ::procedure & procedure) override;

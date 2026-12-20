@@ -132,6 +132,9 @@ namespace acme_linux
       ::string default_component_implementation(const ::scoped_string & scopedstrComponentName) override;
 
 
+      ::string get_file_icon_path(const ::scoped_string & scopedstrPath, ::i32 iSize) override;
+
+
    };
 
 

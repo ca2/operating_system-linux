@@ -1,5 +1,5 @@
 
-
+set(LINUX_BASELINE_BUILD TRUE)
 
 set(RELEASE_WITH_DEBUG FALSE)
 
@@ -11,6 +11,17 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release")
 endif()
 
 endif()
+
+
+if(${LINUX_BASELINE_BUILD})
+    set(REDSHIFT_X11 OFF)
+    set(CA2_DESKTOP_PORTAL ON)
+    set(REDSHIFT_ARCHIVE "/home/camilo/code/main/build/jammy-toolchain/redshift.tar.gz")
+else()
+    set(REDSHIFT_X11 OFF)
+    set(CA2_DESKTOP_PORTAL OFF)
+endif()
+
 
 
 if (NOT ${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
