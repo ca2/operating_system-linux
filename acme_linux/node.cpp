@@ -45,9 +45,15 @@ namespace acme_linux
    void node::node_main()
    {
       if (system()->m_bConsole)
+      {
          node_implement_main();
+      }
       else
-         ::acme_posix::node::node_main();
+      {
+         on_start_system();
+         system()->node_did_finish_launching();
+         on_system_main();
+      }
    }
 
 
