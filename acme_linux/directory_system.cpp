@@ -107,29 +107,29 @@ namespace acme_linux
 //   }
 
 
-   ::file::path directory_system::userconfig()
-   {
-
-      //return ca2roaming() / "system";
-      return ::acme_posix::directory_system::userconfig();
-
-   }
-
-
-   ::file::path directory_system::config()
-   {
-
-      return ca2roaming() / "config";
-
-   }
+   // ::file::path directory_system::userconfig()
+   // {
+   //
+   //    //return ca2roaming() / "system";
+   //    return ::acme_posix::directory_system::userconfig();
+   //
+   // }
 
 
-   ::file::path directory_system::local()
-   {
+   // ::file::path directory_system::config()
+   // {
+   //
+   //    return ca2roaming() / "config";
+   //
+   // }
+   //
+   //
+ ::file::path directory_system::local()
+ {
 
-      return ca2roaming() / "local";
+    return home() / ".local";
 
-   }
+ }
 
 
    ::file::path directory_system::sensitive()
@@ -332,12 +332,12 @@ namespace acme_linux
    }
 
 
-   ::file::path directory_system::beforeca2()
-   {
-
-      return file_path_name(install());
-
-   }
+   // ::file::path directory_system::beforeca2()
+   // {
+   //
+   //    return file_path_name(install());
+   //
+   // }
 
 
    #ifdef LINUX_DESKTOP
@@ -531,12 +531,12 @@ namespace acme_linux
    //}
 
 
-   ::file::path directory_system::ca2appdata()
-   {
-
-      return ca2roaming() / "appdata";
-
-   }
+   // ::file::path directory_system::ca2appdata()
+   // {
+   //
+   //    return ca2roaming() / "appdata";
+   //
+   // }
 
 
 
@@ -547,20 +547,20 @@ namespace acme_linux
 
    }
 
-   ::file::path directory_system::ca2roaming()
-   {
+   // ::file::path directory_system::ca2roaming()
+   // {
+   //
+   //    return roaming() / "ca2";
+   //
+   // }
 
-      return roaming() / "ca2";
 
-   }
-
-
-   ::file::path directory_system::localconfig()
-   {
-
-      return ca2roaming() / "localconfig";
-
-   }
+   // ::file::path directory_system::localconfig()
+   // {
+   //
+   //    return ca2roaming() / "localconfig";
+   //
+   // }
 
 
    ::file::path directory_system::module()

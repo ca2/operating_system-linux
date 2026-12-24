@@ -36,7 +36,7 @@ namespace acme_linux
 
       ::file::path install() override;
       ::file::path default_install() override;
-      ::file::path beforeca2() override;
+      //::file::path beforeca2() override;
       ::file::path module() override;
       ::file::path relative(::file::path path) override;
       ::string appid() override;
@@ -44,13 +44,13 @@ namespace acme_linux
       ::file::path archive() override;
       ::file::path tool() override;
       //::file::path public_system() override;
-      ::file::path userconfig() override;
-      ::file::path config() override;
+      //::file::path userconfig() override;
+      //::file::path config() override;
       ::file::path local() override;
       ::file::path sensitive() override;
-      ::file::path localconfig() override; // #vcs C:\\Users\\user\\AppData\\Roaming\\ca2\\localconfig
-      ::file::path ca2roaming() override; // writable root (non-bin, non-exe)
-      ::file::path ca2appdata() override; // writable root (non-bin, non-exe)
+      //::file::path localconfig() override; // #vcs C:\\Users\\user\\AppData\\Roaming\\ca2\\localconfig
+      //::file::path ca2roaming() override; // writable root (non-bin, non-exe)
+      //::file::path ca2appdata() override; // writable root (non-bin, non-exe)
       ::file::path roaming() override;
       ::file::path program_data() override;
       ::file::path public_root() override; // writable common root (non-bin, non-exe)
