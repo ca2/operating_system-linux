@@ -38,9 +38,9 @@ namespace acme_linux
       ::file::path default_install() override;
       //::file::path beforeca2() override;
       ::file::path module() override;
-      ::file::path relative(::file::path path) override;
-      ::string appid() override;
-      ::file::path appdata() override; // appdata
+      //::file::path relative(::file::path path) override;
+      //::string appid() override;
+      //::file::path appdata() override; // appdata
       ::file::path archive() override;
       ::file::path tool() override;
       //::file::path public_system() override;
@@ -61,7 +61,7 @@ namespace acme_linux
       ::file::path program_files() override;
       //::file::path program_data() override;
       ::file::path stage(const ::scoped_string & scopedstrAppId, const ::scoped_string & scopedstrPlatform, const ::scoped_string & scopedstrConfiguration) override;
-      ::file::path sys_temp() override;
+      //::file::path sys_temp() override;
       ::string dir_root() override;
       //virtual ::file::path home() override;
       //virtual ::file::path program_data() override;
@@ -87,7 +87,7 @@ namespace acme_linux
 
       //virtual ::file::path pathfind(const ::scoped_string & scopedstrEnv, const ::scoped_string & scopedstrTopic, const ::scoped_string & scopedstrMode) override;
 
-      ::file::path user_appdata_local() override;
+      //::file::path user_appdata_local() override;
 
 
 

@@ -91,12 +91,12 @@ namespace acme_linux
    }
 
 
-   ::file::path directory_system::appdata()
-   {
-
-      return roaming() / appid();
-
-   }
+   // ::file::path directory_system::appdata()
+   // {
+   //
+   //    return roaming() / appid();
+   //
+   // }
 
 
 //   ::file::path directory_system::public_system()
@@ -166,18 +166,6 @@ namespace acme_linux
    }
 
 
-   ::file::path directory_system::relative(::file::path path)
-   {
-
-      path.find_replace(":", "");
-
-      path.case_insensitive_ends_eat(".exe");
-
-      return path;
-
-   }
-
-
    #ifdef UNIVERSAL_WINDOWS
 
 
@@ -192,18 +180,18 @@ namespace acme_linux
    #else
 
 
-   ::string directory_system::appid()
-   {
-
-//      ::file::path path = file_system()->module();
+//    ::string directory_system::appid()
+//    {
 //
-//      path = relative(path);
+// //      ::file::path path = file_system()->module();
+// //
+// //      path = relative(path);
+// //
+// //      return path;
 //
-//      return path;
-
-      return application()->m_strAppId;
-
-   }
+//       return application()->m_strAppId;
+//
+//    }
 
 
    #endif
@@ -499,12 +487,12 @@ namespace acme_linux
 
 
 
-   ::file::path directory_system::sys_temp()
-   {
-
-      return appdata() / "time";
-
-   }
+   // ::file::path directory_system::sys_temp()
+   // {
+   //
+   //    return appdata() / "time";
+   //
+   // }
 
 
    //::string directory_system::dir_root()
@@ -648,14 +636,14 @@ namespace acme_linux
    //}
 
 
-   ::file::path directory_system::user_appdata_local()
-   {
-
-      //return _shell_get_special_folder_path(CSIDL_LOCAL_APPDATA);
-
-      return home() / ".config";
-
-   }
+   // ::file::path directory_system::user_appdata_local()
+   // {
+   //
+   //    //return _shell_get_special_folder_path(CSIDL_LOCAL_APPDATA);
+   //
+   //    return home() / ".config";
+   //
+   // }
 
 
 
