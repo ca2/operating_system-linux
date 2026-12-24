@@ -26,6 +26,8 @@ list(APPEND library_source
    file_context.h
    file_system.cpp
    file_system.h
+   freedesktop_file_icon.cpp
+   freedesktop_file_icon.h
    platform.cpp
    platform.h
    #integration_context.cpp
@@ -106,8 +108,8 @@ elseif (${LINUX})
    target_compile_options(static_${PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-fpermissive ${EXTRA_CXX_TARGET_COMPILER_OPTIONS}>)
    target_compile_definitions(static_${PROJECT_NAME} PRIVATE CUBE)
 
-   target_link_libraries(${PROJECT_NAME} PRIVATE ${library_references})
-   target_link_libraries(static_${PROJECT_NAME} PRIVATE ${static_library_references})
+   target_link_libraries(${PROJECT_NAME} PRIVATE ${library_references} ${CMAKE_DL_LIBS})
+   target_link_libraries(static_${PROJECT_NAME} PRIVATE ${static_library_references} ${CMAKE_DL_LIBS})
 
    target_link_options(${PROJECT_NAME} PRIVATE -Wl,-z,defs)
    target_link_options(static_${PROJECT_NAME} PRIVATE --whole-archive)

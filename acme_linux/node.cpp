@@ -1,5 +1,6 @@
 #include "platform.h"
 #include "node.h"
+#include "freedesktop_file_icon.h"
 #include "acme/filesystem/filesystem/path_system.h"
 #include "acme/filesystem/filesystem/file_context.h"
 #include "file_system.h"
@@ -1231,6 +1232,23 @@ namespace acme_linux
       get_proc_self_status_memory(&currRealMem, nullptr, nullptr, nullptr);
 
       return currRealMem;
+
+   }
+
+
+   ::string node::get_file_icon_path(const ::scoped_string & scopedstrPath, ::i32 iSize)
+   {
+
+      ::string strPath = ::acme_posix::node::get_file_icon_path(scopedstrPath, iSize);
+
+      if (strPath.has_character())
+      {
+
+         return strPath;
+
+      }
+
+      return freedesktop_file_icon_path(scopedstrPath, iSize);
 
    }
 

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.17)
+project(operating_ambient_jammy_wayland LANGUAGES CXX)
+add_library(${PROJECT_NAME} SHARED factory.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE acme nano_graphics_cairo)
+add_dependencies(${PROJECT_NAME} accessibility_jammy_wayland)
+target_link_options(${PROJECT_NAME} PRIVATE -Wl,-z,defs -Wl,-rpath,\$ORIGIN)
