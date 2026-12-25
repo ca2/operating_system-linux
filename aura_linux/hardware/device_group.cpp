@@ -49,7 +49,9 @@ namespace aura_linux
    
          }
 
-         m_ptaskUdevListener = m_papplication->fork([this, pszDevType]()
+         auto pplatformapplication = platform_application();
+
+         m_ptaskUdevListener = pplatformapplication->fork([this, pszDevType]()
          {
 
             __udev_listener_task(pszDevType);

@@ -522,44 +522,44 @@ namespace apex_linux
    }
 
 
-   void node::defer_register_ca2_plugin_for_mozilla()
-   {
-      //  throw ::not_implemented();
-      //return false;
-
-      /*
-            registry::Key keyPlugins;
-
-            if(keyPlugins.OpenKey(HKEY_LOcaL_MACHINE, "SOFTWARE\\MozillaPlugins", true))
-            {
-
-               registry::Key keyPlugin;
-
-               if(keyPlugin.OpenKey(keyPlugins, "@ca2.cc/npca2", true))
-               {
-
-                  keyPlugin.SetValue("Description", "ca2 plugin for NPAPI");
-                  keyPlugin.SetValue("Path", ::apexacmesystem()->m_strCa2Module("npca2.dll"));
-                  keyPlugin.SetValue("ProductName", "ca2 plugin for NPAPI");
-                  keyPlugin.SetValue("Vendor", "ca2 Desenvolvimento de Software Ltda.");
-                  keyPlugin.SetValue("Version", get_app()->file_as_string(directory()->ca2("appdata/x86/ca2_build.txt")));
-
-                  registry::Key keyApplicationca2;
-
-                  if(keyApplicationca2.OpenKey(keyPlugin, "application/ca2", true))
-                  {
-
-                     keyApplicationca2.SetValue("Description", "ca2 Document");
-
-                  }
-
-               }
-
-            }
-
-            return true;
-      */
-   }
+//    void node::defer_register_ca2_plugin_for_mozilla()
+//    {
+//       //  throw ::not_implemented();
+//       //return false;
+//
+//       /*
+//             registry::Key keyPlugins;
+//
+//             if(keyPlugins.OpenKey(HKEY_LOcaL_MACHINE, "SOFTWARE\\MozillaPlugins", true))
+//             {
+//
+//                registry::Key keyPlugin;
+//
+//                if(keyPlugin.OpenKey(keyPlugins, "@ca2.cc/npca2", true))
+//                {
+//
+//                   keyPlugin.SetValue("Description", "ca2 plugin for NPAPI");
+//                   keyPlugin.SetValue("Path", ::apexacmesystem()->m_strCa2Module("npca2.dll"));
+//                   keyPlugin.SetValue("ProductName", "ca2 plugin for NPAPI");
+//                   keyPlugin.SetValue("Vendor", "ca2 Desenvolvimento de Software Ltda.");
+//                   keyPlugin.SetValue("Version", get_app()->file_as_string(directory()->ca2("appdata/x86/ca2_build.txt")));
+//
+//                   registry::Key keyApplicationca2;
+//
+//                   if(keyApplicationca2.OpenKey(keyPlugin, "application/ca2", true))
+//                   {
+//
+//                      keyApplicationca2.SetValue("Description", "ca2 Document");
+//
+//                   }
+//
+//                }
+//
+//             }
+//
+//             return true;
+//       */
+//    }
 
 
    void node::file_extension_get_open_with_list_keys(string_array_base & straKey, const ::scoped_string & scopedstrExtension)

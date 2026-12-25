@@ -155,12 +155,12 @@ namespace acme_linux
 
 #endif
 
-      if(m_pdirectorysystem->m_pathNetSeedFolder.is_empty())
-      {
-
-         m_pdirectorysystem->m_pathNetSeedFolder = install() / "netd";
-
-      }
+      // if(m_pdirectorysystem->m_pathNetSeedFolder.is_empty())
+      // {
+      //
+      //    m_pdirectorysystem->m_pathNetSeedFolder = install() / "netd";
+      //
+      // }
 
       create(m_pdirectorysystem->m_pathTimeFolder);
 
@@ -173,26 +173,26 @@ namespace acme_linux
 
       create(m_pdirectorysystem->m_pathTimeFolder / "time");
 
-      ::file::path pathHome = getenv("HOME");
-
-      string pathInstall;
-
-      pathInstall = install();
-
-      auto iFind = pathInstall.find_index(':');
-
-      if(iFind >= 0)
-      {
-
-         auto iFind1 = pathInstall.rear_find_index("\\");
-
-         auto iFind2 = pathInstall.rear_find_index("/", iFind);
-
-         auto iStart = maximum(iFind1 + 1, iFind2 + 1);
-
-         pathInstall = pathInstall.left(iFind - 1) + "_" + pathInstall.substr(iStart, iFind - iStart) + pathInstall.substr(iFind + 1);
-
-      }
+      // ::file::path pathHome = getenv("HOME");
+      //
+      // string pathInstall;
+      //
+      // pathInstall = install();
+      //
+      // auto iFind = pathInstall.find_index(':');
+      //
+      // if(iFind >= 0)
+      // {
+      //
+      //    auto iFind1 = pathInstall.rear_find_index("\\");
+      //
+      //    auto iFind2 = pathInstall.rear_find_index("/", iFind);
+      //
+      //    auto iStart = maximum(iFind1 + 1, iFind2 + 1);
+      //
+      //    pathInstall = pathInstall.left(iFind - 1) + "_" + pathInstall.substr(iStart, iFind - iStart) + pathInstall.substr(iFind + 1);
+      //
+      // }
 
       //return true;
 
@@ -458,56 +458,56 @@ namespace acme_linux
    }
 
 
-   ::file::path directory_context::element_commonappdata(const ::scoped_string & scopedstrElement)
-   {
-
-      return ::file::path(scopedstrElement) / "commonappdata";
-
-   }
-
-
-   ::file::path directory_context::stage()
-   {
-
-      return install() / "stage";
-
-   }
+   // ::file::path directory_context::element_commonappdata(const ::scoped_string & scopedstrElement)
+   // {
+   //
+   //    return ::file::path(scopedstrElement) / "commonappdata";
+   //
+   // }
 
 
-   ::file::path directory_context::stageapp()
-   {
+   // ::file::path directory_context::stage()
+   // {
+   //
+   //    return install() / "stage";
+   //
+   // }
+   //
+   //
+   // ::file::path directory_context::stageapp()
+   // {
+   //
+   //    return stage() / "basis";
+   //
+   // }
+   //
+   //
+   // ::file::path directory_context::netseed()
+   // {
+   //
+   //    return m_pdirectorysystem->m_pathNetSeedFolder;
+   //
+   // }
 
-      return stage() / "basis";
 
-   }
-
-
-   ::file::path directory_context::netseed()
-   {
-
-      return m_pdirectorysystem->m_pathNetSeedFolder;
-
-   }
-
-
-   ::file::path directory_context::time_square()
-   {
-
-      return time() / "time";
-
-   }
-
-
-   ::file::path directory_context::time_log(const ::scoped_string & scopedstrId)
-   {
-
-      ::file::path strLogBaseDir;
-
-      strLogBaseDir = appdata() / "log";
-
-      return strLogBaseDir / scopedstrId;
-
-   }
+   // ::file::path directory_context::time_square()
+   // {
+   //
+   //    return time() / "time";
+   //
+   // }
+   //
+   //
+   // ::file::path directory_context::time_log(const ::scoped_string & scopedstrId)
+   // {
+   //
+   //    ::file::path strLogBaseDir;
+   //
+   //    strLogBaseDir = appdata() / "log";
+   //
+   //    return strLogBaseDir / scopedstrId;
+   //
+   // }
 
 
    void directory_context::create(const ::file::path & path)
@@ -603,20 +603,20 @@ namespace acme_linux
 //   }
 
 
-   ::file::path directory_context::commonappdata()
-   {
-
-      ::file::path path;
-
-      path = ::file::path(getenv("HOME")) / ".config/ca2/commonappdata";
-
-      string strRelative;
-
-      strRelative = install();
-
-      return path / "ca2" / strRelative;
-
-   }
+   // ::file::path directory_context::commonappdata()
+   // {
+   //
+   //    ::file::path path;
+   //
+   //    path = ::file::path(getenv("HOME")) / ".config/ca2/commonappdata";
+   //
+   //    string strRelative;
+   //
+   //    strRelative = install();
+   //
+   //    return path / "ca2" / strRelative;
+   //
+   // }
 
 
    ::file::path directory_context::userquicklaunch(::particle * pparticle)

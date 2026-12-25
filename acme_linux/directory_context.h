@@ -55,9 +55,9 @@ namespace acme_linux
 
 
       virtual ::file::path time() override;
-      virtual ::file::path stage() override;
-      virtual ::file::path stageapp() override;
-      virtual ::file::path netseed() override;
+      //virtual ::file::path stage() override;
+      //virtual ::file::path stageapp() override;
+      //virtual ::file::path netseed() override;
 
       // stage in ca2os spalib
       //  virtual string matter(const ::scoped_string & scopedstr, const_char_pointer lpcsz2 = nullptr);
@@ -72,15 +72,15 @@ namespace acme_linux
 
 //      virtual ::file::path module();
 //      virtual ::file::path ca2module();
-      virtual ::file::path time_square() override;
-      virtual ::file::path time_log(const ::scoped_string & scopedstrId) override;
+      //virtual ::file::path time_square() override;
+      //virtual ::file::path time_log(const ::scoped_string & scopedstrId) override;
 
 
       virtual ::file::path trash_that_is_not_trash(const ::file::path & path) override;
 
       //virtual ::file::path appdata(const ::scoped_string & scopedstrAppId = "") override;
-      virtual ::file::path commonappdata() override;
-      virtual ::file::path element_commonappdata(const ::scoped_string & scopedstrElement) override;
+      //virtual ::file::path commonappdata() override;
+      //virtual ::file::path element_commonappdata(const ::scoped_string & scopedstrElement) override;
 
 //      virtual ::file::path usersystemappdata(const string & pcszPrefix);
 
