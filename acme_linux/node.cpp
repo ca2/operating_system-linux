@@ -8,6 +8,10 @@
 #include "acme/filesystem/filesystem/listing.h"
 #include "acme/operating_system/summary.h"
 #include "acme/platform/system.h"
+#include <errno.h>
+#include <fcntl.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 
 void copy(::file::path & path, const ::scoped_string & scopedstr)
@@ -358,6 +362,259 @@ namespace acme_linux
    }
 
 
+   static bool linux_spawn_opener(const ::string & strExecutablePath, const ::string_array_base & straArgs, int iProbeMs)
+   {
+
+      int pipefd[2] = {-1, -1};
+      if (::pipe(pipefd) != 0)
+      {
+         return false;
+      }
+
+      pid_t pidHelper = ::fork();
+      if (pidHelper < 0)
+      {
+         ::close(pipefd[0]);
+         ::close(pipefd[1]);
+         return false;
+      }
+
+      if (pidHelper == 0)
+      {
+         ::close(pipefd[0]);
+
+         int execPipe[2] = {-1, -1};
+         if (::pipe(execPipe) != 0)
+         {
+            unsigned char res = 0;
+            if (::write(pipefd[1], &res, 1) < 0) {}
+            ::close(pipefd[1]);
+            ::_exit(0);
+         }
+         ::fcntl(execPipe[1], F_SETFD, FD_CLOEXEC);
+
+         pid_t pidChild = ::fork();
+         if (pidChild < 0)
+         {
+            ::close(execPipe[0]);
+            ::close(execPipe[1]);
+            unsigned char res = 0;
+            if (::write(pipefd[1], &res, 1) < 0) {}
+            ::close(pipefd[1]);
+            ::_exit(0);
+         }
+
+         if (pidChild == 0)
+         {
+            ::close(pipefd[1]);
+            ::close(execPipe[0]);
+            ::setsid();
+
+            int devnull = ::open("/dev/null", O_RDWR);
+            if (devnull >= 0)
+            {
+               ::dup2(devnull, STDIN_FILENO);
+               if (devnull > 2) ::close(devnull);
+            }
+
+            ::array < char * > argv;
+            argv.add(const_cast < char * >(strExecutablePath.c_str()));
+            for (::collection::index i = 0; i < straArgs.get_count(); ++i)
+            {
+               argv.add(const_cast < char * >(straArgs[i].c_str()));
+            }
+            argv.add(nullptr);
+
+            ::execv(strExecutablePath.c_str(), argv.data());
+
+            unsigned char err = 1;
+            if (::write(execPipe[1], &err, 1) < 0) {}
+            ::close(execPipe[1]);
+            ::_exit(127);
+         }
+
+         ::close(execPipe[1]);
+         unsigned char execErr = 0;
+         ssize_t nRead = ::read(execPipe[0], &execErr, 1);
+         ::close(execPipe[0]);
+
+         unsigned char ok = 0;
+         if (nRead == 0)
+         {
+            int status = 0;
+            int waitedMs = 0;
+            bool bExited = false;
+            while (waitedMs < iProbeMs)
+            {
+               pid_t r = ::waitpid(pidChild, &status, WNOHANG);
+               if (r == pidChild)
+               {
+                  bExited = true;
+                  break;
+               }
+               if (r < 0)
+               {
+                  break;
+               }
+               ::usleep(25000);
+               waitedMs += 25;
+            }
+
+            if (bExited)
+            {
+               ok = (WIFEXITED(status) && WEXITSTATUS(status) == 0) ? 1 : 0;
+            }
+            else
+            {
+               ok = 1;
+            }
+         }
+         else
+         {
+            int status = 0;
+            (void)::waitpid(pidChild, &status, 0);
+         }
+
+         if (::write(pipefd[1], &ok, 1) < 0) {}
+         ::close(pipefd[1]);
+         ::_exit(0);
+      }
+
+      ::close(pipefd[1]);
+      unsigned char ok = 0;
+      ssize_t n = 0;
+      do
+      {
+         n = ::read(pipefd[0], &ok, 1);
+      } while (n < 0 && errno == EINTR);
+      ::close(pipefd[0]);
+
+      int helperStatus = 0;
+      while (::waitpid(pidHelper, &helperStatus, 0) < 0 && errno == EINTR) {}
+
+      return (n == 1 && ok == 1);
+
+   }
+
+
+   static bool linux_try_open_with_launcher(node * pnode, const ::scoped_string & scopedstrLauncher, const ::string_array_base & straArgs, int iProbeMs)
+   {
+
+      ::string strPath = pnode->posix_find_executable(scopedstrLauncher);
+      if (strPath.is_empty())
+      {
+         return false;
+      }
+
+      if (linux_spawn_opener(strPath, straArgs, iProbeMs))
+      {
+         pnode->information() << "acme_linux: opened URI/path via " << strPath;
+         return true;
+      }
+
+      pnode->warning() << "acme_linux: launcher failed: " << strPath;
+      return false;
+
+   }
+
+
+   static bool linux_open_uri_or_path(node * pnode, const ::string & strTarget, bool bInternetLink)
+   {
+
+      if (strTarget.is_empty())
+      {
+         return false;
+      }
+
+      // 1. Prefer GIO default URI/MIME handler (respects mimeapps.list directly,
+      //    independent of DE-specific xdg-open helper packages such as qtxdg-mat on Fedora LXQt).
+      if (linux_try_open_with_launcher(pnode, "gio", {"open", strTarget}, 1500))
+      {
+         return true;
+      }
+
+      // 2. Standard desktop openers (checking for immediate non-zero failure).
+      if (linux_try_open_with_launcher(pnode, "xdg-open", {strTarget}, 1500))
+      {
+         return true;
+      }
+      if (linux_try_open_with_launcher(pnode, "qtxdg-mat", {"open", strTarget}, 1500))
+      {
+         return true;
+      }
+      if (linux_try_open_with_launcher(pnode, "kde-open", {strTarget}, 1500))
+      {
+         return true;
+      }
+      if (linux_try_open_with_launcher(pnode, "kde-open5", {strTarget}, 1500))
+      {
+         return true;
+      }
+      if (linux_try_open_with_launcher(pnode, "kioclient", {"exec", strTarget}, 1500))
+      {
+         return true;
+      }
+      if (linux_try_open_with_launcher(pnode, "exo-open", {strTarget}, 1500))
+      {
+         return true;
+      }
+
+      bool bHttpUrl = bInternetLink
+         || strTarget.case_insensitive_begins("http://")
+         || strTarget.case_insensitive_begins("https://");
+
+      if (bHttpUrl)
+      {
+         // 3. $BROWSER environment variable if configured.
+         ::string strEnvBrowser = pnode->get_environment_variable("BROWSER");
+         strEnvBrowser.trim();
+         if (strEnvBrowser.has_character())
+         {
+            ::string_array_base straEnvBrowsers;
+            straEnvBrowsers.explode(":", strEnvBrowser);
+            for (auto & strCandidate : straEnvBrowsers)
+            {
+               strCandidate.trim();
+               if (strCandidate.has_character()
+                  && linux_try_open_with_launcher(pnode, strCandidate, {strTarget}, 400))
+               {
+                  return true;
+               }
+            }
+         }
+
+         // 4. Direct installed web browser fallbacks.
+         const char * browsers[] = {
+            "firefox",
+            "firefox-esr",
+            "chromium",
+            "chromium-browser",
+            "google-chrome",
+            "chrome",
+            "brave-browser",
+            "brave",
+            "vivaldi",
+            "falkon",
+            "epiphany",
+            "midori",
+            "opera",
+            "konqueror"
+         };
+         for (const char * pszBrowser : browsers)
+         {
+            if (linux_try_open_with_launcher(pnode, pszBrowser, {strTarget}, 400))
+            {
+               return true;
+            }
+         }
+      }
+
+      pnode->warning() << "acme_linux: could not open URI/path with any desktop opener or browser: " << strTarget;
+      return false;
+
+   }
+
+
    void node::shell_open(const ::file::path & path, const ::scoped_string & scopedstrParams, const ::file::path & pathFolder)
    {
 
@@ -366,17 +623,39 @@ namespace acme_linux
       fork([this, str]()
            {
 
-               int iError = ::system(::string("xdg-open \"" + str + "\" & "));
-
-               if(iError != 0)
-               {
-
-
-                  warning() <<"node::shell_open xdg-open \"" << str << "\" returned error code " << iError;
-
-               }
+               linux_open_uri_or_path(this, str, false);
 
            });
+
+   }
+
+
+   void node::open_internet_link(const ::scoped_string & scopedstrUrl, const ::scoped_string & scopedstrProfile, const ::scoped_string & scopedstrTarget)
+   {
+
+      ::string strUrl(scopedstrUrl);
+      linux_open_uri_or_path(this, strUrl, true);
+
+   }
+
+
+   void node::open_internet_link_in_browser(const ::scoped_string & scopedstrUrl, const ::scoped_string & scopedstrBrowser, const ::scoped_string & scopedstrProfile, const ::scoped_string & scopedstrTarget)
+   {
+
+      ::string strUrl(scopedstrUrl);
+      ::string strBrowser(scopedstrBrowser);
+      strBrowser.trim();
+
+      if (strBrowser.has_character())
+      {
+         if (linux_try_open_with_launcher(this, strBrowser, {strUrl}, 400))
+         {
+            return;
+         }
+         warning() << "acme_linux: requested browser '" << strBrowser << "' could not be launched; falling back to default URI opener.";
+      }
+
+      open_internet_link(strUrl, scopedstrProfile, scopedstrTarget);
 
    }
 
